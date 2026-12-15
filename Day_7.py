@@ -80,25 +80,4 @@ shovel_coords = resolve_coords("SHOVEL")
 if shovel_coords is not None:
     resolved_coords["SHOVEL"] = shovel_coords
     print(f"shovel coords: {int(shovel_coords[0])},{int(shovel_coords[1])}")
-    
-# PART 2
-
-print(list(offsets)[:5])
-
-for rule in instructions:
-    if " from " in rule:
-        parts = rule.split(" from ")
-        target = parts[0].split(" is ")[0]
-        source = parts[1]
-        source_coords = resolve_coords(source)
-        if source_coords is not None:
-            resolved_coords[target] = source_coords
-            print(f"{target} coords: {int(source_coords[0])},{int(source_coords[1])}")
-        x_source = int(source_coords[0]) if source_coords is not None else None
-        y_source = int(source_coords[1]) if source_coords is not None else None
-        x_target = int(resolved_coords[target][0]) if target in resolved_coords else None
-        y_target = int(resolved_coords[target][1]) if target in resolved_coords else None
-        print(f"{target} x: {x_target}, y: {y_target}")
-        print(f"{source} x: {x_source}, y: {y_source}")
-        if x_source is None and x_target is not None:
             
