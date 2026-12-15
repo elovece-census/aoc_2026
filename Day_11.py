@@ -28,29 +28,3 @@ for line in instructions:
         acc = left_operand - acc
 
 print(acc)
-
-# PART 2
-
-search_range = range(-(10**15), 10**15)
-for line in instructions:
-    range_start = search_range.start
-    range_end = search_range.stop
-    if "if" in line:
-        condition = line.split(" if ")[1]
-        if "<" in condition:
-            for i in search_range:
-                meets_condition = True
-                while not eval(condition):
-                    i += 1
-                meets_condition = False
-        elif ">" in condition:
-            for i in search_range:
-                meets_condition = True
-                while not eval(condition):
-                    i += 1
-                meets_condition = False
-    elif " + " in line:
-        add(int(line.split(" + ")[1]))
-    elif " - " in line:
-        left_operand = int(line.split(" = ")[1].split(" - ")[0])
-        acc = left_operand - acc
